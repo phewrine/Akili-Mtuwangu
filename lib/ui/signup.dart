@@ -104,7 +104,11 @@ class _SignupState extends State<Signup> {
                 const SizedBox(height: 30),
 
                 AkiliTextfield(
+<<<<<<< HEAD
                   textEditingController: emailAddressController,
+=======
+                  textEditingController: emailController,
+>>>>>>> da2f08b9fdd739639a5f29340f2474fd6bb59d6f
                   keyboardType: TextInputType.emailAddress,
                   labelText: "Email",
                   name: 'email',
@@ -131,6 +135,7 @@ class _SignupState extends State<Signup> {
                 const SizedBox(height: 20),
 
                 AkiliTextfield(
+                  textEditingController: confirmPasswordController,
                   keyboardType: TextInputType.text,
                   textEditingController: confirmPasswordController,
                   labelText: "Confirm Password",
@@ -150,7 +155,66 @@ class _SignupState extends State<Signup> {
                 const SizedBox(height: 40),
 
                 Center(
+<<<<<<< HEAD
                   child: AkiliButton(text: 'Continue', onPressed: _signup),
+=======
+                  child: AkiliButton(
+                    text: 'Continue',
+                    onPressed: () async {
+                      // Basic validation
+                      if (passwordController.text !=
+                          confirmPasswordController.text) {
+                        // Show error message
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Passwords do not match'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      } else if (passwordController.text.length < 6 ||
+                          !passwordController.text.contains(RegExp(r'[A-Z]')) ||
+                          !passwordController.text.contains(RegExp(r'[a-z]')) ||
+                          !passwordController.text.contains(RegExp(r'[0-9]'))) {
+                        // Show error message
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Password must contain at least 6 characters, including upper + lowercase and numbers.',
+                            ),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      } else {
+                        // Proceed with signup
+
+                        var password = passwordController.text;
+                        var emailAddress = emailController.text;
+
+                        var user = ParseUser(
+                          emailAddress,
+                          password,
+                          emailAddress,
+                        );
+                        var response = await user.signUp();
+
+                        if (response.success) {
+                          Get.offAll(() => Login());
+                          Get.snackbar(
+                            "Success",
+                            "Account created successfully",
+                            snackPosition: SnackPosition.BOTTOM,
+                          );
+                        } else {
+                          Get.snackbar(
+                            "Error",
+                            response.error!.message,
+                            snackPosition: SnackPosition.BOTTOM,
+                          );
+                        }
+                      }
+                    },
+                  ),
+>>>>>>> da2f08b9fdd739639a5f29340f2474fd6bb59d6f
                 ),
                 const SizedBox(height: 20),
 

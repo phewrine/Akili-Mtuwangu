@@ -9,14 +9,23 @@ class AkiliTextfield extends StatelessWidget {
     required this.prefixIcon,
     required this.labelText,
     required this.keyboardType,
+<<<<<<< HEAD
     this.obscureText, this.textEditingController,
+=======
+    this.obscureText = false,
+    this.textEditingController,
+>>>>>>> da2f08b9fdd739639a5f29340f2474fd6bb59d6f
   });
   final String name;
   final String hintText;
   final IconData prefixIcon;
   final String labelText;
   final TextInputType keyboardType;
+<<<<<<< HEAD
   final bool? obscureText;
+=======
+  final bool obscureText;
+>>>>>>> da2f08b9fdd739639a5f29340f2474fd6bb59d6f
   final TextEditingController? textEditingController;
 
   @override
@@ -36,6 +45,7 @@ class AkiliTextfield extends StatelessWidget {
         fillColor: Colors.white,
         filled: true,
       ),
+      obscureText: obscureText,
       keyboardType: keyboardType,
     );
   }
