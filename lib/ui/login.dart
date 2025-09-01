@@ -130,41 +130,7 @@ class _LoginState extends State<Login> {
                         // Login Button
                         AkiliButton(
                           text: "Login",
-<<<<<<< HEAD
                           onPressed: _handleLogin,
-=======
-                          onPressed: () async {
-                            //add login logic
-                            if (_formKey.currentState!.saveAndValidate()) {
-                              var password =
-                                  _formKey.currentState!.value['password'];
-                              var emailAddress =
-                                  _formKey.currentState!.value['email'];
-
-                              var user = ParseUser(
-                                emailAddress,
-                                password,
-                                emailAddress,
-                              );
-                              var response = await user.login();
-
-                              if (response.success) {
-                                Get.to(() => Dashboard());
-                                Get.snackbar(
-                                  "Success",
-                                  "Logged in successfully",
-                                  snackPosition: SnackPosition.BOTTOM,
-                                );
-                              } else {
-                                Get.snackbar(
-                                  "Error",
-                                  response.error!.message,
-                                  snackPosition: SnackPosition.BOTTOM,
-                                );
-                              }
-                            }
-                          },
->>>>>>> da2f08b9fdd739639a5f29340f2474fd6bb59d6f
                         ),
                         const SizedBox(height: 10),
 
@@ -181,13 +147,8 @@ class _LoginState extends State<Login> {
                             ),
                           ),
                           child: TextButton(
-<<<<<<< HEAD
                             onPressed: () {
                               Get.to(() => const Signup());
-=======
-                            onPressed: () async {
-                              Get.to(() => Signup());
->>>>>>> da2f08b9fdd739639a5f29340f2474fd6bb59d6f
                             },
                             child: const Text(
                               "Create Account",
