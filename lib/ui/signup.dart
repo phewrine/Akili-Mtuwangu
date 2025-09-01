@@ -14,15 +14,71 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
+  final formKey = GlobalKey<FormBuilderState>();
+
+  final TextEditingController emailAddressController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
+
+  bool passwordsMatch = true;
+
+  @override
+  void initState() {
+    super.initState();
+    confirmPasswordController.addListener(() {
+      setState(() {
+        passwordsMatch = passwordController.text == confirmPasswordController.text;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    emailAddressController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _signup() async {
+    FocusScope.of(context).unfocus();
+
+    if (!passwordsMatch) {
+      Get.snackbar("Error", "Passwords do not match",
+          snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red);
+      return;
+    }
+
+    if (passwordController.text.length < 6 ||
+        !passwordController.text.contains(RegExp(r'[A-Z]')) ||
+        !passwordController.text.contains(RegExp(r'[a-z]')) ||
+        !passwordController.text.contains(RegExp(r'[0-9]'))) {
+      Get.snackbar("Error",
+          "Password must contain at least 6 characters, including upper + lowercase and numbers.",
+          snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red);
+      return;
+    }
+
+    final user = ParseUser(
+      emailAddressController.text.trim(),
+      passwordController.text.trim(),
+      emailAddressController.text.trim(),
+    );
+
+    final response = await user.create();
+
+    if (response.success) {
+      Get.offAll(() => const Login());
+      Get.snackbar("Success", "Account created successfully",
+          snackPosition: SnackPosition.BOTTOM);
+    } else {
+      Get.snackbar("Error", response.error?.message ?? "Signup failed",
+          snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final TextEditingController emailController = TextEditingController();
-    final TextEditingController passwordController = TextEditingController();
-    final TextEditingController confirmPasswordController =
-        TextEditingController();
-
-    final _formKey = GlobalKey<FormBuilderState>();
-
     return Scaffold(
       backgroundColor: const Color(0xffFDF3E4),
       appBar: AppBar(
@@ -30,16 +86,14 @@ class _SignupState extends State<Signup> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          onPressed: () => Navigator.pop(context),
         ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: SingleChildScrollView(
           child: FormBuilder(
-            key: _formKey,
+            key: formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -48,7 +102,9 @@ class _SignupState extends State<Signup> {
                   style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 30),
+
                 AkiliTextfield(
+                  textEditingController: emailAddressController,
                   keyboardType: TextInputType.emailAddress,
                   labelText: "Email",
                   name: 'email',
@@ -56,12 +112,15 @@ class _SignupState extends State<Signup> {
                   prefixIcon: Icons.email_outlined,
                 ),
                 const SizedBox(height: 20),
+
                 AkiliTextfield(
+                  textEditingController: passwordController,
                   keyboardType: TextInputType.text,
                   labelText: "Password",
                   name: 'password',
                   obscureText: true,
                   hintText: '*********',
+                  
                   prefixIcon: Icons.lock_outline,
                 ),
                 const SizedBox(height: 10),
@@ -70,82 +129,31 @@ class _SignupState extends State<Signup> {
                   style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 const SizedBox(height: 20),
+
                 AkiliTextfield(
                   keyboardType: TextInputType.text,
+                  textEditingController: confirmPasswordController,
                   labelText: "Confirm Password",
                   name: 'confirmpassword',
-                  hintText: '3xample',
+                  hintText: '*********',
                   prefixIcon: Icons.lock_outline,
                   obscureText: true,
                 ),
-                const SizedBox(height: 10),
-                if (passwordController.text != confirmPasswordController.text &&
-                    confirmPasswordController.text.isNotEmpty)
-                  const Text(
-                    'Passwords do not match',
-                    style: TextStyle(fontSize: 12, color: Colors.red),
+                if (!passwordsMatch)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8.0),
+                    child: Text(
+                      'Passwords do not match',
+                      style: TextStyle(fontSize: 12, color: Colors.red),
+                    ),
                   ),
                 const SizedBox(height: 40),
+
                 Center(
-                  child: AkiliButton(
-                    text: 'Continue',
-                    onPressed: () async {
-                      // Basic validation
-                      if (passwordController.text !=
-                          confirmPasswordController.text) {
-                        // Show error message
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Passwords do not match'),
-                            backgroundColor: Colors.red,
-                          ),
-                        );
-                      } else if (passwordController.text.length < 6 ||
-                          !passwordController.text.contains(RegExp(r'[A-Z]')) ||
-                          !passwordController.text.contains(RegExp(r'[a-z]')) ||
-                          !passwordController.text.contains(RegExp(r'[0-9]'))) {
-                        // Show error message
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Password must contain at least 6 characters, including upper + lowercase and numbers.',
-                            ),
-                            backgroundColor: Colors.red,
-                          ),
-                        );
-                      } else {
-                        // Proceed with signup
-
-                        var password = _formKey.currentState!.value['password'];
-                        var emailAddress =
-                            _formKey.currentState!.value['email'];
-
-                        var user = ParseUser(
-                          emailAddress,
-                          password,
-                          emailAddress,
-                        );
-                        var response = await user.create();
-
-                        if (response.success) {
-                          Get.offAll(() => Login());
-                          Get.snackbar(
-                            "Success",
-                            "Account created successfully",
-                            snackPosition: SnackPosition.BOTTOM,
-                          );
-                        } else {
-                          Get.snackbar(
-                            "Error",
-                            response.error!.message,
-                            snackPosition: SnackPosition.BOTTOM,
-                          );
-                        }
-                      }
-                    },
-                  ),
+                  child: AkiliButton(text: 'Continue', onPressed: _signup),
                 ),
                 const SizedBox(height: 20),
+
                 Center(
                   child: RichText(
                     textAlign: TextAlign.center,
@@ -163,7 +171,7 @@ class _SignupState extends State<Signup> {
                           ),
                         ),
                         TextSpan(
-                          text: ' nad ',
+                          text: ' and ',
                           style: TextStyle(color: Colors.black54, fontSize: 12),
                         ),
                         TextSpan(

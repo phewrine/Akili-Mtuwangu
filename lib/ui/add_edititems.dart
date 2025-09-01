@@ -10,7 +10,7 @@ class AddEditItems extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _formKey = GlobalKey<FormBuilderState>();
+    final formKey = GlobalKey<FormBuilderState>();
 
     return Scaffold(
       appBar: AppBar(
@@ -20,7 +20,7 @@ class AddEditItems extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: FormBuilder(
-          key: _formKey,
+          key: formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -83,14 +83,14 @@ class AddEditItems extends StatelessWidget {
               AkiliButton(
                 text: 'Save',
                 onPressed: () async {
-                  if (_formKey.currentState?.saveAndValidate() ?? false) {
+                  if (formKey.currentState?.saveAndValidate() ?? false) {
                     // Do something with the form data
                     var image =
-                        _formKey.currentState?.value['image']
+                        formKey.currentState?.value['image']
                             as FilePickerResult?;
-                    var title = _formKey.currentState?.value['title'];
+                    var title = formKey.currentState?.value['title'];
                     var description =
-                        _formKey.currentState?.value['description'];
+                        formKey.currentState?.value['description'];
                     var quotes = ParseObject('Quotes');
                     quotes.set('image', image);
                     quotes.set('title', title);

@@ -9,7 +9,7 @@ class AkiliTextfield extends StatelessWidget {
     required this.prefixIcon,
     required this.labelText,
     required this.keyboardType,
-    this.obscureText,
+    this.obscureText, this.textEditingController,
   });
   final String name;
   final String hintText;
@@ -17,11 +17,13 @@ class AkiliTextfield extends StatelessWidget {
   final String labelText;
   final TextInputType keyboardType;
   final bool? obscureText;
+  final TextEditingController? textEditingController;
 
   @override
   Widget build(BuildContext context) {
     return FormBuilderTextField(
       name: name,
+      controller: textEditingController,
       decoration: InputDecoration(
         hintText: hintText,
         prefixIcon: Icon(prefixIcon, color: Colors.grey[400]),

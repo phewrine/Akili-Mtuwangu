@@ -16,31 +16,59 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   final _formKey = GlobalKey<FormBuilderState>();
+
+  Future<void> _handleLogin() async {
+    if (_formKey.currentState!.saveAndValidate()) {
+      final email = _formKey.currentState!.value['email'];
+      final password = _formKey.currentState!.value['password'];
+
+      final user = ParseUser(email, password, email);
+      final response = await user.login();
+
+      if (response.success) {
+        Get.snackbar(
+          "Success",
+          "Logged in successfully",
+          snackPosition: SnackPosition.BOTTOM,
+        );
+        Get.to(() => const Dashboard());
+      } else {
+        Get.snackbar(
+          "Error",
+          response.error?.message ?? "Login failed",
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //body
       body: Container(
-        decoration: BoxDecoration(color: Color.fromRGBO(253, 232, 209, 1)),
+        decoration: const BoxDecoration(
+          color: Color.fromRGBO(253, 232, 209, 1),
+        ),
         width: Get.width,
         height: Get.height,
         child: Column(
           children: [
-            //Image
+            // Top Image Banner
             Container(
               width: Get.width * 0.6,
-              height: Get.height * .35,
-              decoration: BoxDecoration(
+              height: Get.height * 0.35,
+              decoration: const BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage('img/banner2.png'),
                   fit: BoxFit.contain,
                 ),
               ),
             ),
-            //Column for form
+
+            // Form Section
             Expanded(
               child: Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Color.fromRGBO(255, 248, 238, 1),
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(35),
@@ -48,22 +76,23 @@ class _LoginState extends State<Login> {
                   ),
                 ),
                 width: Get.width,
-                padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                 child: SingleChildScrollView(
                   child: FormBuilder(
                     key: _formKey,
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        //Title
-                        Container(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "Sign In",
-                            style: Theme.of(context).textTheme.headlineSmall
-                                ?.copyWith(fontWeight: FontWeight.w600),
-                          ),
+                        // Title
+                        Text(
+                          "Sign In",
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                         const SizedBox(height: 20),
+
+                        // Email Field
                         AkiliTextfield(
                           name: "email",
                           hintText: "Enter email",
@@ -72,6 +101,8 @@ class _LoginState extends State<Login> {
                           keyboardType: TextInputType.emailAddress,
                         ),
                         const SizedBox(height: 10),
+
+                        // Password Field
                         AkiliTextfield(
                           name: "password",
                           hintText: "Enter password",
@@ -80,14 +111,14 @@ class _LoginState extends State<Login> {
                           keyboardType: TextInputType.text,
                           obscureText: true,
                         ),
-                        //Forgot Password
-                        Container(
+
+                        // Forgot Password
+                        Align(
                           alignment: Alignment.centerLeft,
                           child: TextButton(
                             onPressed: () {},
-                            child: Text(
+                            child: const Text(
                               "Forgot Password?",
-                              textAlign: TextAlign.left,
                               style: TextStyle(
                                 color: Color.fromRGBO(253, 94, 0, 1),
                               ),
@@ -95,14 +126,15 @@ class _LoginState extends State<Login> {
                           ),
                         ),
                         const SizedBox(height: 20),
-                        //Akili button
+
+                        // Login Button
                         AkiliButton(
                           text: "Login",
-                          onPressed: () {
-                            Get.to(() => Dashboard());
-                          },
+                          onPressed: _handleLogin,
                         ),
                         const SizedBox(height: 10),
+
+                        // Create Account Button
                         Container(
                           width: MediaQuery.of(context).size.width * 0.75,
                           height: 45,
@@ -110,45 +142,15 @@ class _LoginState extends State<Login> {
                             color: Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: Color.fromRGBO(253, 94, 0, 1),
+                              color: const Color.fromRGBO(253, 94, 0, 1),
                               width: 1,
                             ),
                           ),
                           child: TextButton(
-                            onPressed: () async {
-                              //Get.to(() => Signup());
-
-                              //add login logic
-                              if (_formKey.currentState!.saveAndValidate()) {
-                                var password =
-                                    _formKey.currentState!.value['password'];
-                                var emailAddress =
-                                    _formKey.currentState!.value['email'];
-
-                                var user = ParseUser(
-                                  emailAddress,
-                                  password,
-                                  emailAddress,
-                                );
-                                var response = await user.login();
-
-                                if (response.success) {
-                                  Get.to(() => Dashboard());
-                                  Get.snackbar(
-                                    "Success",
-                                    "Logged in successfully",
-                                    snackPosition: SnackPosition.BOTTOM,
-                                  );
-                                } else {
-                                  Get.snackbar(
-                                    "Error",
-                                    response.error!.message,
-                                    snackPosition: SnackPosition.BOTTOM,
-                                  );
-                                }
-                              }
+                            onPressed: () {
+                              Get.to(() => const Signup());
                             },
-                            child: Text(
+                            child: const Text(
                               "Create Account",
                               style: TextStyle(
                                 color: Color.fromRGBO(253, 94, 0, 1),
