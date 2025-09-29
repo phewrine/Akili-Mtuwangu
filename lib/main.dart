@@ -4,8 +4,8 @@ import 'package:myapp/ui/onboarding.dart';
 import 'package:parse_server_sdk_flutter/parse_server_sdk_flutter.dart';
 
 Future<void> main() async {
-  const keyApplicationId = '';
-  const keyClientKey = '';
+  const keyApplicationId = 'TkikMhkSMkAxCqB8aaCrDIdkDm5DktsIbE4zo70o';
+  const keyClientKey = '552OrGMLRIS2nx7pEaQvfyhj3k5WTnXMSZESgE9w';
   const keyParseServerUrl = 'https://parseapi.back4app.com';
 
   await Parse().initialize(
@@ -30,6 +30,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const Onboarding(),
+      
     );
   }
 }

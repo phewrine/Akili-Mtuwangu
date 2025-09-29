@@ -102,7 +102,7 @@ class AddEditItems extends StatelessWidget {
                       if (kIsWeb) {
                         fileImg = ParseWebFile(
                           image.files.first.bytes,
-                          name: "${image.files.first.xFile.name}",
+                          name: image.files.first.xFile.name,
                         );
                       }
                       quotes.set('image', fileImg);

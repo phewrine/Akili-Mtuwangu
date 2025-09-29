@@ -4,7 +4,7 @@ import 'package:myapp/ui/add_edititems.dart';
 import 'package:parse_server_sdk_flutter/parse_server_sdk_flutter.dart';
 
 class Dashboard extends StatefulWidget {
-  Dashboard({super.key});
+  const Dashboard({super.key});
   @override
   State<Dashboard> createState() => _DashboardState();
 }
@@ -59,8 +59,8 @@ class _DashboardState extends State<Dashboard> {
                             height: 100,
                             fit: BoxFit.cover,
                           ),
-                          title: Text(title!),
-                          subtitle: Text(description!),
+                          title: Text(title),
+                          subtitle: Text(description),
                         ),
                       );
                     },
